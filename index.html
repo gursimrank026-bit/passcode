@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift Box 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#ffeef5;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+width:360px;
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.top{
+background:#d81b60;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.left{
+background:#dff2d8;
+padding:25px;
+text-align:center;
+}
+
+.left img{
+width:140px;
+border-radius:20px;
+}
+
+.right{
+padding:20px;
+background:#d81b60;
+}
+
+.display{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-bottom:20px;
+}
+
+.dot{
+width:18px;
+height:18px;
+border:2px solid white;
+border-radius:6px;
+background:white;
+opacity:.3;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
+button{
+height:60px;
+border:none;
+border-radius:50%;
+font-size:24px;
+background:#ffd6e7;
+color:#d81b60;
+font-weight:bold;
+cursor:pointer;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#surprise{
+display:none;
+padding:30px;
+text-align:center;
+background:white;
+}
+
+#surprise h2{
+color:#d81b60;
+}
+
+a{
+color:#d81b60;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="lock">
+
+<div class="top">
+<h2>Enter Passcode 💖</h2>
+</div>
+
+<div class="left">
+<img src="https://i.imgur.com/YX7QF9T.png">
+<p>For Someone Special 🐥</p>
+</div>
+
+<div class="right">
+
+<div class="display">
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+<div class="grid">
+<button onclick="press('1')">1</button>
+<button onclick="press('2')">2</button>
+<button onclick="press('3')">3</button>
+
+<button onclick="press('4')">4</button>
+<button onclick="press('5')">5</button>
+<button onclick="press('6')">6</button>
+
+<button onclick="press('7')">7</button>
+<button onclick="press('8')">8</button>
+<button onclick="press('9')">9</button>
+
+<button onclick="clearCode()">⌫</button>
+<button onclick="press('0')">0</button>
+<button onclick="check()">❤</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="surprise">
+
+<h2>Happy Birthday ❤️</h2>
+
+<p>
+You unlocked my little gift for you.
+</p>
+
+<p>
+I hope today is filled with happiness, laughter, and lots of love.
+</p>
+
+<p>
+🎵 <a href="https://open.spotify.com/" target="_blank">
+Click here for your song
+</a>
+</p>
+
+<p>
+📸 Add your photos here.
+</p>
+
+<p>
+💌 Add your love letter here.
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const correctCode="0608";
+
+let entered="";
+
+function press(n){
+
+if(entered.length<4){
+
+entered+=n;
+
+updateDots();
+
+}
+
+}
+
+function updateDots(){
+
+const dots=document.querySelectorAll(".dot");
+
+dots.forEach((d,i)=>{
+
+d.style.opacity=i<entered.length?1:.3;
+
+});
+
+}
+
+function clearCode(){
+
+entered=entered.slice(0,-1);
+
+updateDots();
+
+}
+
+function check(){
+
+if(entered===correctCode){
+
+document.getElementById("lock").style.display="none";
+
+document.getElementById("surprise").style.display="block";
+
+}else{
+
+alert("Wrong Passcode 💔");
+
+entered="";
+
+updateDots();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
