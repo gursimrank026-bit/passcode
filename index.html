@@ -3,177 +3,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gift Box 💖</title>
+<title>Puruzeet ❤️ Gursimran</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
-body{
+
+*{
 margin:0;
-font-family:Arial,sans-serif;
-background:#ffeef5;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#ffd6e8,#ffeef7);
+overflow:hidden;
+height:100vh;
 display:flex;
 justify-content:center;
 align-items:center;
-height:100vh;
 }
 
 .container{
 width:360px;
 background:white;
-border-radius:25px;
+border-radius:30px;
 overflow:hidden;
-box-shadow:0 10px 30px rgba(0,0,0,.2);
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+animation:fadeIn 1s;
 }
 
-.top{
-background:#d81b60;
+.header{
+background:#ff4f8b;
+padding:25px;
 color:white;
-padding:20px;
 text-align:center;
 }
 
-.left{
-background:#dff2d8;
+.header h1{
+font-family:'Great Vibes',cursive;
+font-size:40px;
+}
+
+.header p{
+margin-top:8px;
+font-size:15px;
+}
+
+.screen{
 padding:25px;
 text-align:center;
 }
 
-.left img{
-width:140px;
-border-radius:20px;
-}
-
-.right{
-padding:20px;
-background:#d81b60;
+.lock{
+font-size:65px;
+margin-bottom:15px;
 }
 
 .display{
 display:flex;
 justify-content:center;
-gap:10px;
-margin-bottom:20px;
+gap:12px;
+margin:25px 0;
 }
 
 .dot{
 width:18px;
 height:18px;
-border:2px solid white;
-border-radius:6px;
-background:white;
-opacity:.3;
+border-radius:50%;
+background:#ffc0d7;
+transition:.3s;
 }
 
-.grid{
+.keypad{
 display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:15px;
+margin-top:15px;
 }
 
-button{
-height:60px;
-border:none;
+.key{
+height:65px;
+width:65px;
 border-radius:50%;
+border:none;
+background:#ffe4ef;
 font-size:24px;
-background:#ffd6e7;
-color:#d81b60;
 font-weight:bold;
 cursor:pointer;
+transition:.3s;
+margin:auto;
+color:#ff4f8b;
 }
 
-button:hover{
-transform:scale(1.05);
+.key:hover{
+background:#ffb3cf;
+transform:scale(1.08);
 }
 
-#surprise{
+#home{
 display:none;
-padding:30px;
+padding:25px;
 text-align:center;
-background:white;
+animation:fadeIn 1s;
 }
 
-#surprise h2{
-color:#d81b60;
+#home h2{
+font-family:'Great Vibes',cursive;
+font-size:42px;
+color:#ff4f8b;
+margin-bottom:10px;
 }
 
-a{
-color:#d81b60;
-font-weight:bold;
+#home p{
+margin-top:10px;
+font-size:15px;
+line-height:1.8;
+color:#555;
 }
+
+.btn{
+display:block;
+width:100%;
+margin-top:18px;
+padding:15px;
+border-radius:50px;
+background:#ff4f8b;
+color:white;
+font-size:17px;
+font-weight:600;
+text-decoration:none;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.04);
+}
+
+.footer{
+margin-top:25px;
+font-size:14px;
+color:#888;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:24px;
+animation:float 8s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:scale(.9);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+.shake{
+animation:shake .4s;
+}
+
+@keyframes shake{
+
+0%{transform:translateX(0);}
+20%{transform:translateX(-8px);}
+40%{transform:translateX(8px);}
+60%{transform:translateX(-8px);}
+80%{transform:translateX(8px);}
+100%{transform:translateX(0);}
+
+}
+
 </style>
+
 </head>
 
 <body>
 
-<div class="container">
+<div id="hearts"></div>
 
-<div id="lock">
+<div class="container" id="card">
 
-<div class="top">
-<h2>Enter Passcode 💖</h2>
+<div id="lockScreen">
+
+<div class="header">
+<h1>Puruzeet ❤️ Gursimran</h1>
+<p>Happy 2 Year Anniversary 💖</p>
 </div>
 
-<div class="left">
-<img src="https://i.imgur.com/YX7QF9T.png">
-<p>For Someone Special 🐥</p>
-</div>
+<div class="screen">
 
-<div class="right">
+<div class="lock">🔐</div>
+
+<h3>Enter Passcode</h3>
 
 <div class="display">
+
 <div class="dot"></div>
 <div class="dot"></div>
 <div class="dot"></div>
 <div class="dot"></div>
-</div>
-
-<div class="grid">
-<button onclick="press('1')">1</button>
-<button onclick="press('2')">2</button>
-<button onclick="press('3')">3</button>
-
-<button onclick="press('4')">4</button>
-<button onclick="press('5')">5</button>
-<button onclick="press('6')">6</button>
-
-<button onclick="press('7')">7</button>
-<button onclick="press('8')">8</button>
-<button onclick="press('9')">9</button>
-
-<button onclick="clearCode()">⌫</button>
-<button onclick="press('0')">0</button>
-<button onclick="check()">❤</button>
 
 </div>
 
+<div class="keypad">
+
+<button class="key" onclick="press('1')">1</button>
+<button class="key" onclick="press('2')">2</button>
+<button class="key" onclick="press('3')">3</button>
+
+<button class="key" onclick="press('4')">4</button>
+<button class="key" onclick="press('5')">5</button>
+<button class="key" onclick="press('6')">6</button>
+
+<button class="key" onclick="press('7')">7</button>
+<button class="key" onclick="press('8')">8</button>
+<button class="key" onclick="press('9')">9</button>
+
+<button class="key" onclick="erase()">⌫</button>
+<button class="key" onclick="press('0')">0</button>
+<button class="key" onclick="check()">❤</button>
+
+</div>
+
 </div>
 
 </div>
 
-<div id="surprise">
+<div id="home">
 
-<h2>Happy Birthday ❤️</h2>
+<h2>Happy Anniversary ❤️</h2>
 
 <p>
-You unlocked my little gift for you.
+
+Dear Puruzeet,
+
+Happy 2 Years together.
+
+Every day with you feels like a beautiful chapter of my life. Thank you for all the smiles, laughter, love and memories we've shared. No matter where life takes us, you will always have a special place in my heart.
+
+Here's to many more years together.
+
+Love,
+<b>Gursimran ❤️</b>
+
 </p>
 
-<p>
-I hope today is filled with happiness, laughter, and lots of love.
-</p>
+<a class="btn"
+href="https://open.spotify.com/track/0tgVpDi06FyKpA1z0VMD4v?si=3a84f90e2f7244dd"
+target="_blank">
 
-<p>
-🎵 <a href="https://open.spotify.com/" target="_blank">
-Click here for your song
+🎵 Our Song - Perfect
+
 </a>
-</p>
 
-<p>
-📸 Add your photos here.
-</p>
+<a class="btn"
+href="https://canva.link/36y68jd3ea9lb84"
+target="_blank">
 
-<p>
-💌 Add your love letter here.
-</p>
+🎁 Open Your Surprise
+
+</a>
+
+<div class="footer">
+
+Forever & Always ❤️
+
+</div>
 
 </div>
 
@@ -181,61 +305,85 @@ Click here for your song
 
 <script>
 
-const correctCode="0608";
-
-let entered="";
-
-function press(n){
-
-if(entered.length<4){
-
-entered+=n;
-
-updateDots();
-
-}
-
-}
-
-function updateDots(){
+const passcode="0622";
+let code="";
 
 const dots=document.querySelectorAll(".dot");
 
+function press(num){
+
+if(code.length<4){
+
+code+=num;
+update();
+
+}
+
+}
+
+function erase(){
+
+code=code.slice(0,-1);
+update();
+
+}
+
+function update(){
+
 dots.forEach((d,i)=>{
 
-d.style.opacity=i<entered.length?1:.3;
+d.style.background=i<code.length?"#ff4f8b":"#ffc0d7";
 
 });
 
 }
 
-function clearCode(){
-
-entered=entered.slice(0,-1);
-
-updateDots();
-
-}
-
 function check(){
 
-if(entered===correctCode){
+if(code===passcode){
 
-document.getElementById("lock").style.display="none";
+document.getElementById("lockScreen").style.display="none";
 
-document.getElementById("surprise").style.display="block";
+document.getElementById("home").style.display="block";
 
 }else{
 
+document.getElementById("card").classList.add("shake");
+
+setTimeout(()=>{
+
+document.getElementById("card").classList.remove("shake");
+
+},400);
+
 alert("Wrong Passcode 💔");
 
-entered="";
+code="";
+update();
 
-updateDots();
+}
 
 }
 
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=5+Math.random()*5+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),10000);
+
 }
+
+setInterval(createHeart,500);
 
 </script>
 
